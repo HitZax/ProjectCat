@@ -1,78 +1,82 @@
 // Router Module
 const Router = {
-    routes: {
-        login: {
-            requireAuth: false,
-            render: LoginPage.render
-        },
-        register: {
-            requireAuth: false,
-            render: RegisterPage.render
-        },
-        dashboard: {
-            requireAuth: true,
-            render: DashboardPage.render
-        },
-        diary: {
-            requireAuth: true,
-            render: DiaryPage.render
-        },
-        collection: {
-            requireAuth: true,
-            render: CollectionPage.render
-        },
-        randomize: {
-            requireAuth: true,
-            render: RandomizePage.render
-        },
-        profile: {
-            requireAuth: true,
-            render: ProfilePage.render
-        }
+  routes: {
+    login: {
+      requireAuth: false,
+      render: LoginPage.render,
     },
-
-    navigate: (page) => {
-        window.location.hash = '#' + page;
+    register: {
+      requireAuth: false,
+      render: RegisterPage.render,
     },
-
-    getCurrentPage: () => {
-        return window.location.hash.slice(1) || 'dashboard';
+    dashboard: {
+      requireAuth: true,
+      render: DashboardPage.render,
     },
+    diary: {
+      requireAuth: true,
+      render: DiaryPage.render,
+    },
+    collection: {
+      requireAuth: true,
+      render: CollectionPage.render,
+    },
+    randomize: {
+      requireAuth: true,
+      render: RandomizePage.render,
+    },
+    profile: {
+      requireAuth: true,
+      render: ProfilePage.render,
+    },
+  },
 
-    handleRouteChange: async () => {
-        const page = Router.getCurrentPage();
-        const route = Router.routes[page];
+  navigate: (page) => {
+    window.location.hash = "#" + page;
+  },
 
-        if (!route) {
-            Router.navigate('dashboard');
-            return;
-        }
+  getCurrentPage: () => {
+    return window.location.hash.slice(1) || "dashboard";
+  },
 
-        const isLoggedIn = AuthModule.isLoggedIn();
+  handleRouteChange: async () => {
+    const page = Router.getCurrentPage();
+    const route = Router.routes[page];
 
-        if (route.requireAuth && !isLoggedIn) {
-            Router.navigate('login');
-            return;
-        }
-
-        if (!route.requireAuth && isLoggedIn && (page === 'login' || page === 'register')) {
-            Router.navigate('dashboard');
-            return;
-        }
-
-        try {
-            await route.render();
-        } catch (error) {
-            console.error('Error rendering page:', error);
-            UIModule.showAlert('Error loading page: ' + error.message, 'danger');
-        }
+    if (!route) {
+      Router.navigate("dashboard");
+      return;
     }
+
+    const isLoggedIn = AuthModule.isLoggedIn();
+
+    if (route.requireAuth && !isLoggedIn) {
+      Router.navigate("login");
+      return;
+    }
+
+    if (
+      !route.requireAuth &&
+      isLoggedIn &&
+      (page === "login" || page === "register")
+    ) {
+      Router.navigate("dashboard");
+      return;
+    }
+
+    try {
+      await route.render();
+    } catch (error) {
+      console.error("Error rendering page:", error);
+      UIModule.showAlert("Error loading page: " + error.message, "danger");
+    }
+  },
 };
 
 // Auth pages
 const LoginPage = {
-    render: () => {
-        const html = `
+  render: () => {
+    const html = `
         <div class="container my-5">
             <div class="row justify-content-center">
                 <div class="col-md-6">
@@ -103,28 +107,28 @@ const LoginPage = {
         </div>
         `;
 
-        UIModule.clearContainer();
-        document.getElementById('app-container').innerHTML = html;
-    },
+    UIModule.clearContainer();
+    document.getElementById("app-container").innerHTML = html;
+  },
 
-    handleLogin: async (event) => {
-        event.preventDefault();
-        const email = document.getElementById('login-email').value;
-        const password = document.getElementById('login-password').value;
+  handleLogin: async (event) => {
+    event.preventDefault();
+    const email = document.getElementById("login-email").value;
+    const password = document.getElementById("login-password").value;
 
-        const result = await AuthModule.login(email, password);
-        if (result.success) {
-            UIModule.showAlert('✨ Login successful!', 'success');
-            setTimeout(() => Router.navigate('dashboard'), 1000);
-        } else {
-            UIModule.showAlert('Login failed: ' + result.error, 'danger');
-        }
+    const result = await AuthModule.login(email, password);
+    if (result.success) {
+      UIModule.showAlert("✨ Login successful!", "success");
+      setTimeout(() => Router.navigate("dashboard"), 1000);
+    } else {
+      UIModule.showAlert("Login failed: " + result.error, "danger");
     }
+  },
 };
 
 const RegisterPage = {
-    render: () => {
-        const html = `
+  render: () => {
+    const html = `
         <div class="container my-5">
             <div class="row justify-content-center">
                 <div class="col-md-6">
@@ -163,33 +167,35 @@ const RegisterPage = {
         </div>
         `;
 
-        UIModule.clearContainer();
-        document.getElementById('app-container').innerHTML = html;
-    },
+    UIModule.clearContainer();
+    document.getElementById("app-container").innerHTML = html;
+  },
 
-    handleRegister: async (event) => {
-        event.preventDefault();
-        const username = document.getElementById('register-username').value;
-        const email = document.getElementById('register-email').value;
-        const password = document.getElementById('register-password').value;
-        const passwordConfirm = document.getElementById('register-password-confirm').value;
+  handleRegister: async (event) => {
+    event.preventDefault();
+    const username = document.getElementById("register-username").value;
+    const email = document.getElementById("register-email").value;
+    const password = document.getElementById("register-password").value;
+    const passwordConfirm = document.getElementById(
+      "register-password-confirm",
+    ).value;
 
-        if (password !== passwordConfirm) {
-            UIModule.showAlert('Passwords do not match!', 'danger');
-            return;
-        }
-
-        if (password.length < 6) {
-            UIModule.showAlert('Password must be at least 6 characters!', 'danger');
-            return;
-        }
-
-        const result = await AuthModule.register(username, email, password);
-        if (result.success) {
-            UIModule.showAlert('✨ Account created! Logging you in...', 'success');
-            setTimeout(() => Router.navigate('dashboard'), 2000);
-        } else {
-            UIModule.showAlert('Registration failed: ' + result.error, 'danger');
-        }
+    if (password !== passwordConfirm) {
+      UIModule.showAlert("Passwords do not match!", "danger");
+      return;
     }
+
+    if (password.length < 6) {
+      UIModule.showAlert("Password must be at least 6 characters!", "danger");
+      return;
+    }
+
+    const result = await AuthModule.register(username, email, password);
+    if (result.success) {
+      UIModule.showAlert("✨ Account created! Logging you in...", "success");
+      setTimeout(() => Router.navigate("dashboard"), 2000);
+    } else {
+      UIModule.showAlert("Registration failed: " + result.error, "danger");
+    }
+  },
 };

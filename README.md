@@ -24,18 +24,21 @@ A full-featured web application for cat enthusiasts to manage a personal diary, 
 ## ✨ Features
 
 ### User Authentication
+
 - User registration with email validation
 - Secure login with Firebase Authentication
 - Session persistence
 - User logout functionality
 
 ### Dashboard
+
 - Welcome screen for authenticated users
 - Display user statistics (collections count, diary entries count)
 - Daily random cat facts from the Cat Fact API
 - Quick access to all features
 
 ### 📔 Diary System
+
 - Create, read, and delete diary entries
 - Add mood tracking to entries
 - Add tags for categorization
@@ -44,6 +47,7 @@ A full-featured web application for cat enthusiasts to manage a personal diary, 
 - Responsive card-based layout
 
 ### 🐱 Cat Collection
+
 - Browse a personal collection of saved cats
 - View cat images and breed information
 - Delete entries from collection
@@ -51,6 +55,7 @@ A full-featured web application for cat enthusiasts to manage a personal diary, 
 - Persistent storage on Firebase
 
 ### 🎲 Randomize Feature
+
 - Fetch random cat images from The Cat API
 - Display cat breed information
 - Show accompanying cat facts
@@ -58,6 +63,7 @@ A full-featured web application for cat enthusiasts to manage a personal diary, 
 - Beautiful card-based UI
 
 ### 👤 User Profile
+
 - View user information
 - Account management
 - Quick logout button
@@ -120,13 +126,13 @@ git checkout github-pages
 3. **Update `assets/js/config.js`:**
    ```javascript
    const firebaseConfig = {
-       apiKey: "YOUR_API_KEY",
-       authDomain: "YOUR_PROJECT.firebaseapp.com",
-       databaseURL: "https://YOUR_PROJECT.firebasedatabase.app",
-       projectId: "YOUR_PROJECT_ID",
-       storageBucket: "YOUR_PROJECT.appspot.com",
-       messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-       appId: "YOUR_APP_ID"
+     apiKey: "YOUR_API_KEY",
+     authDomain: "YOUR_PROJECT.firebaseapp.com",
+     databaseURL: "https://YOUR_PROJECT.firebasedatabase.app",
+     projectId: "YOUR_PROJECT_ID",
+     storageBucket: "YOUR_PROJECT.appspot.com",
+     messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+     appId: "YOUR_APP_ID",
    };
    ```
 
@@ -138,7 +144,7 @@ git checkout github-pages
 
 2. **Update `assets/js/config.js`:**
    ```javascript
-   window.catApiKey = 'your_cat_api_key_here';
+   window.catApiKey = "your_cat_api_key_here";
    ```
 
 ### 4. Local Testing
@@ -160,6 +166,7 @@ Then navigate to `http://localhost:8000`
 ### Option 1: Deploy from `github-pages` Branch
 
 1. **Push to GitHub:**
+
    ```bash
    git add .
    git commit -m "Static site version for GitHub Pages"
@@ -208,26 +215,31 @@ Then navigate to `http://localhost:8000`
 ### Using Features
 
 #### Dashboard
+
 - View your statistics (diary entries, cats in collection)
 - Read a random cat fact
 - Quick navigation to other features
 
 #### Diary
+
 - **Create Entry**: Fill in title, content, mood, tags, and date
 - **View Entries**: Browse all your diary entries in a clean list
 - **Delete**: Remove entries you no longer want
 
 #### Collection
+
 - **Browse**: View all saved cats in a beautiful grid
 - **Delete**: Remove cats from your collection
 - Cats are automatically saved when you randomize
 
 #### Randomize
+
 - **Get Random Cat**: Fetch a random cat from The Cat API
 - **View Info**: See breed information and cat facts
 - **Save**: Click to add the cat to your collection
 
 #### Profile
+
 - View your account information
 - Member since date
 - Quick logout button
@@ -235,12 +247,14 @@ Then navigate to `http://localhost:8000`
 ## 🔗 API Integration
 
 ### The Cat API
+
 - **Endpoint**: `https://api.thecatapi.com/v1/images/search`
 - **Features**: Random cat images, breed information
 - **Authentication**: API key required
 - **Sign up**: [thecatapi.com](https://thecatapi.com/)
 
 ### Cat Fact API
+
 - **Endpoint**: `https://catfact.ninja/fact`
 - **Features**: Random, interesting cat facts
 - **Authentication**: Not required (public API)
@@ -248,6 +262,7 @@ Then navigate to `http://localhost:8000`
 ## 📊 Database Structure (Firebase Realtime Database)
 
 ### Users Collection
+
 ```json
 {
   "users": {
@@ -261,6 +276,7 @@ Then navigate to `http://localhost:8000`
 ```
 
 ### Diary Collection
+
 ```json
 {
   "diary": {
@@ -280,6 +296,7 @@ Then navigate to `http://localhost:8000`
 ```
 
 ### Collections
+
 ```json
 {
   "collections": {
@@ -308,12 +325,14 @@ Then navigate to `http://localhost:8000`
 ## 🌿 Branch Information
 
 ### `main` Branch
+
 - **Original PHP-based version**
 - Requires PHP server (XAMPP, Vercel, etc.)
 - Cannot be hosted on GitHub Pages
 - Features: Same as GitHub Pages version but with PHP routing
 
 ### `github-pages` Branch (Current)
+
 - **Static site version**
 - Pure HTML, CSS, JavaScript
 - Can be hosted on GitHub Pages, Netlify, Vercel, Firebase Hosting
@@ -353,22 +372,26 @@ Then navigate to `http://localhost:8000`
 ## 🐛 Troubleshooting
 
 ### Firebase errors
+
 - Verify credentials in `config.js`
 - Check Firebase project is active
 - Ensure Realtime Database is created
 - Check Firebase Authentication is enabled
 
 ### Authentication not working
+
 - Verify email/password sign-in is enabled in Firebase
 - Check browser console for detailed error messages
 - Clear browser cache and try again
 
 ### Cat images not loading
+
 - Verify The Cat API key is correct
 - Check if you've exceeded API rate limits
 - Verify internet connection
 
 ### GitHub Pages not updating
+
 - Wait 1-2 minutes for GitHub Pages to rebuild
 - Check GitHub Actions for deployment status
 - Clear browser cache and hard refresh (Ctrl+Shift+R)
@@ -390,6 +413,7 @@ Then navigate to `http://localhost:8000`
 Contributions are welcome! Please feel free to submit pull requests or open issues for bugs and feature requests.
 
 ### Steps to contribute:
+
 1. Fork the repository
 2. Create a feature branch (`git checkout -b feature/amazing-feature`)
 3. Commit your changes (`git commit -m 'Add amazing feature'`)
@@ -418,6 +442,7 @@ This project is open source and available under the MIT License.
 ---
 
 ### Quick Links
+
 - 🌐 [Live Demo](https://yourusername.github.io/ProjectCat/)
 - 📖 [Firebase Documentation](https://firebase.google.com/docs)
 - 🐱 [The Cat API Documentation](https://docs.thecatapi.com/)

@@ -1,11 +1,11 @@
 // Profile Page
 const ProfilePage = {
-    render: async () => {
-        const uid = AuthModule.getCurrentUserId();
-        const user = await DBModule.getUserData(uid);
-        const currentUser = AuthModule.getCurrentUser();
+  render: async () => {
+    const uid = AuthModule.getCurrentUserId();
+    const user = await DBModule.getUserData(uid);
+    const currentUser = AuthModule.getCurrentUser();
 
-        const html = `
+    const html = `
         <div class="container my-5">
             <div class="row justify-content-center">
                 <div class="col-md-6">
@@ -15,17 +15,17 @@ const ProfilePage = {
                             
                             <div class="mb-3">
                                 <label class="form-label"><strong>Username</strong></label>
-                                <input type="text" class="form-control" value="${user?.username || 'N/A'}" disabled>
+                                <input type="text" class="form-control" value="${user?.username || "N/A"}" disabled>
                             </div>
 
                             <div class="mb-3">
                                 <label class="form-label"><strong>Email</strong></label>
-                                <input type="email" class="form-control" value="${currentUser?.email || 'N/A'}" disabled>
+                                <input type="email" class="form-control" value="${currentUser?.email || "N/A"}" disabled>
                             </div>
 
                             <div class="mb-3">
                                 <label class="form-label"><strong>Member Since</strong></label>
-                                <input type="text" class="form-control" value="${user?.created_at ? new Date(user.created_at).toLocaleDateString() : 'N/A'}" disabled>
+                                <input type="text" class="form-control" value="${user?.created_at ? new Date(user.created_at).toLocaleDateString() : "N/A"}" disabled>
                             </div>
 
                             <div class="alert alert-info">
@@ -42,16 +42,16 @@ const ProfilePage = {
         </div>
         `;
 
-        UIModule.clearContainer();
-        document.getElementById('app-container').innerHTML = html;
-    },
+    UIModule.clearContainer();
+    document.getElementById("app-container").innerHTML = html;
+  },
 
-    logout: async () => {
-        if (!confirm('Are you sure you want to logout?')) return;
+  logout: async () => {
+    if (!confirm("Are you sure you want to logout?")) return;
 
-        const result = await AuthModule.logout();
-        if (result.success) {
-            Router.navigate('login');
-        }
+    const result = await AuthModule.logout();
+    if (result.success) {
+      Router.navigate("login");
     }
+  },
 };

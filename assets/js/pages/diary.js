@@ -1,10 +1,10 @@
 // Diary Page
 const DiaryPage = {
-    render: async () => {
-        const uid = AuthModule.getCurrentUserId();
-        const entries = await DBModule.getDiaryEntries(uid);
+  render: async () => {
+    const uid = AuthModule.getCurrentUserId();
+    const entries = await DBModule.getDiaryEntries(uid);
 
-        const html = `
+    const html = `
         <div class="container my-5">
             <div class="mb-4">
                 <h2>📔 My Diary</h2>
@@ -59,16 +59,18 @@ const DiaryPage = {
             </div>
 
             <div id="entries-list">
-                ${entries.length === 0 ? '<p class="text-muted">No diary entries yet. Create your first one!</p>' : ''}
-                ${entries.map(entry => `
+                ${entries.length === 0 ? '<p class="text-muted">No diary entries yet. Create your first one!</p>' : ""}
+                ${entries
+                  .map(
+                    (entry) => `
                     <div class="card mb-3">
                         <div class="card-body">
                             <h5 class="card-title">${entry.title}</h5>
                             <p class="card-text">${entry.content.substring(0, 150)}...</p>
                             <small class="text-muted">
                                 📅 ${entry.entry_date} 
-                                ${entry.mood ? '• 😊 ' + entry.mood : ''}
-                                ${entry.tags ? '• 🏷️ ' + entry.tags : ''}
+                                ${entry.mood ? "• 😊 " + entry.mood : ""}
+                                ${entry.tags ? "• 🏷️ " + entry.tags : ""}
                             </small>
                             <div class="mt-2">
                                 <button class="btn btn-sm btn-info" onclick="DiaryPage.editEntry('${entry.id}')">Edit</button>
@@ -76,62 +78,64 @@ const DiaryPage = {
                             </div>
                         </div>
                     </div>
-                `).join('')}
+                `,
+                  )
+                  .join("")}
             </div>
         </div>
         `;
 
-        UIModule.clearContainer();
-        document.getElementById('app-container').innerHTML = html;
+    UIModule.clearContainer();
+    document.getElementById("app-container").innerHTML = html;
 
-        // Set date to today
-        document.getElementById('entry-date').valueAsDate = new Date();
-    },
+    // Set date to today
+    document.getElementById("entry-date").valueAsDate = new Date();
+  },
 
-    showForm: () => {
-        document.getElementById('diary-form').style.display = 'block';
-    },
+  showForm: () => {
+    document.getElementById("diary-form").style.display = "block";
+  },
 
-    hideForm: () => {
-        document.getElementById('diary-form').style.display = 'none';
-    },
+  hideForm: () => {
+    document.getElementById("diary-form").style.display = "none";
+  },
 
-    saveEntry: async (event) => {
-        event.preventDefault();
-        const uid = AuthModule.getCurrentUserId();
+  saveEntry: async (event) => {
+    event.preventDefault();
+    const uid = AuthModule.getCurrentUserId();
 
-        const entryData = {
-            title: document.getElementById('entry-title').value,
-            content: document.getElementById('entry-content').value,
-            mood: document.getElementById('entry-mood').value,
-            entry_date: document.getElementById('entry-date').value,
-            tags: document.getElementById('entry-tags').value
-        };
+    const entryData = {
+      title: document.getElementById("entry-title").value,
+      content: document.getElementById("entry-content").value,
+      mood: document.getElementById("entry-mood").value,
+      entry_date: document.getElementById("entry-date").value,
+      tags: document.getElementById("entry-tags").value,
+    };
 
-        const result = await DBModule.saveDiaryEntry(uid, entryData);
-        if (result.success) {
-            UIModule.showAlert('✨ Entry saved successfully!', 'success');
-            DiaryPage.hideForm();
-            setTimeout(() => DiaryPage.render(), 1000);
-        } else {
-            UIModule.showAlert('Error saving entry: ' + result.error, 'danger');
-        }
-    },
-
-    editEntry: (entryId) => {
-        UIModule.showAlert('Edit feature coming soon!', 'info');
-    },
-
-    deleteEntry: async (entryId) => {
-        if (!confirm('Are you sure you want to delete this entry?')) return;
-
-        const uid = AuthModule.getCurrentUserId();
-        const result = await DBModule.deleteDiaryEntry(uid, entryId);
-        if (result.success) {
-            UIModule.showAlert('🗑️ Entry deleted!', 'success');
-            DiaryPage.render();
-        } else {
-            UIModule.showAlert('Error deleting entry: ' + result.error, 'danger');
-        }
+    const result = await DBModule.saveDiaryEntry(uid, entryData);
+    if (result.success) {
+      UIModule.showAlert("✨ Entry saved successfully!", "success");
+      DiaryPage.hideForm();
+      setTimeout(() => DiaryPage.render(), 1000);
+    } else {
+      UIModule.showAlert("Error saving entry: " + result.error, "danger");
     }
+  },
+
+  editEntry: (entryId) => {
+    UIModule.showAlert("Edit feature coming soon!", "info");
+  },
+
+  deleteEntry: async (entryId) => {
+    if (!confirm("Are you sure you want to delete this entry?")) return;
+
+    const uid = AuthModule.getCurrentUserId();
+    const result = await DBModule.deleteDiaryEntry(uid, entryId);
+    if (result.success) {
+      UIModule.showAlert("🗑️ Entry deleted!", "success");
+      DiaryPage.render();
+    } else {
+      UIModule.showAlert("Error deleting entry: " + result.error, "danger");
+    }
+  },
 };

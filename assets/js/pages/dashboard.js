@@ -1,19 +1,19 @@
 // Dashboard Page
 const DashboardPage = {
-    render: async () => {
-        const uid = AuthModule.getCurrentUserId();
-        const user = await DBModule.getUserData(uid);
-        const collectionCount = await DBModule.getCollectionCount(uid);
-        const diaryCount = await DBModule.getDiaryCount(uid);
-        const catFact = await UIModule.getRandomCatFact();
+  render: async () => {
+    const uid = AuthModule.getCurrentUserId();
+    const user = await DBModule.getUserData(uid);
+    const collectionCount = await DBModule.getCollectionCount(uid);
+    const diaryCount = await DBModule.getDiaryCount(uid);
+    const catFact = await UIModule.getRandomCatFact();
 
-        const html = `
+    const html = `
         <div class="container my-5">
             <div class="row">
                 <div class="col-md-12">
                     <div class="card bg-light border-0 shadow-sm">
                         <div class="card-body text-center">
-                            <h1 class="mb-2">🐱 Welcome, ${user?.username || 'Cat Lover'}!</h1>
+                            <h1 class="mb-2">🐱 Welcome, ${user?.username || "Cat Lover"}!</h1>
                             <p class="text-muted">Ready to explore the wonderful world of cats?</p>
                         </div>
                     </div>
@@ -74,7 +74,7 @@ const DashboardPage = {
         </div>
         `;
 
-        UIModule.clearContainer();
-        document.getElementById('app-container').innerHTML = html;
-    }
+    UIModule.clearContainer();
+    document.getElementById("app-container").innerHTML = html;
+  },
 };
