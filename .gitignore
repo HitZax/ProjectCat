@@ -1,0 +1,39 @@
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Dependencies
+node_modules/
+package-lock.json
+yarn.lock
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Build outputs
+dist/
+build/
+*.log
+
+# Firebase
+.firebase/
+firebase-debug.log
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Testing
+coverage/
+*.test.js
+
+# Old PHP version (if keeping both branches)
+# config/*.php
+# pages/*.php
+# includes/*.php
